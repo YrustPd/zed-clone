@@ -94,7 +94,7 @@ Change the name, title, description and social/repository links in one place and
 
 ## License
 
-Released under the [MIT License](LICENSE). Zed, the Zed logo and all related marks are the property of [Zed Industries](https://zed.dev). The original site design and content, and the bundled fonts, are copyrighted by their respective owners — this project is not affiliated with or endorsed by Zed Industries, and should not be used commercially without permission.
+Code is released under the [MIT License](LICENSE). Zed, the Zed logo and all related marks are the property of [Zed Industries](https://zed.dev) — this project is unofficial and not affiliated with or endorsed by Zed Industries. See [NOTICE.md](NOTICE.md) for what the license does and does not cover.
 
 ---
 
