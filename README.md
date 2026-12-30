@@ -95,9 +95,3 @@ Change the name, title, description and social/repository links in one place and
 ## License
 
 Code is released under the [MIT License](LICENSE). Zed, the Zed logo and all related marks are the property of [Zed Industries](https://zed.dev) — this project is unofficial and not affiliated with or endorsed by Zed Industries. See [NOTICE.md](NOTICE.md) for what the license does and does not cover.
-
----
-
-<div align="center">
-Made with ⚡ by <a href="https://github.com/YrustPd">YrustPd</a>
-</div>
