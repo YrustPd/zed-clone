@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4f3" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M2.93144 1.95429C2.39177 1.95429 1.95429 2.39177 1.95429 2.93144V24.4286H0V2.93144C0 1.31245 1.31245 0 2.93144 0H29.112C30.4178 0 31.0718 1.57879 30.1484 2.50214L14.0237 18.6268H18.5658V16.6115H20.5201V19.1154C20.5201 19.9249 19.8638 20.5811 19.0543 20.5811H12.0694L8.71049 23.9401H23.9401V11.7257H25.8944V23.9401C25.8944 25.0194 25.0194 25.8944 23.9401 25.8944H6.7562L3.33618 29.3144H28.3372C28.8769 29.3144 29.3144 28.8769 29.3144 28.3372V6.84002H31.2687V28.3372C31.2687 29.9562 29.9562 31.2687 28.3372 31.2687H2.15667C0.850848 31.2687 0.196896 29.6899 1.12024 28.7665L17.1839 12.7029H12.7029V14.6572H10.7486V12.2143C10.7486 11.4048 11.4048 10.7486 12.2143 10.7486H19.1382L22.5582 7.32859H7.32859V19.5429H5.3743V7.32859C5.3743 6.24927 6.24927 5.3743 7.32859 5.3743H24.5125L27.9325 1.95429H2.93144Z' fill='%231348dc'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="/fonts/iAWriterQuattroS-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/IBMPlexSerif-Var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/IBMPlexSerif-Var-Italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Lilex-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Zed — Your last next editor</title>
+    <meta
+      name="description"
+      content="Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+    />
+    <script>
+      (function (a, b, c, d, e, f, g, h) {
+        let i = document.documentElement,
+          j = ['light', 'dark'];
+        function k(b) {
+          var c;
+          (Array.isArray(a) ? a : [a]).forEach((a) => {
+            let c = 'class' === a,
+              d = c && f ? e.map((a) => f[a] || a) : e;
+            c ? (i.classList.remove(...d), i.classList.add(f?.[b] ? f[b] : b)) : i.setAttribute(a, b);
+          }),
+            (c = b),
+            h && j.includes(c) && (i.style.colorScheme = c);
+        }
+        if (d) k(d);
+        else
+          try {
+            let a = localStorage.getItem(b) || c,
+              d =
+                g && 'system' === a
+                  ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light'
+                  : a;
+            k(d);
+          } catch (a) {}
+      })('class', 'theme', 'system', null, ['light', 'dark'], null, true, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

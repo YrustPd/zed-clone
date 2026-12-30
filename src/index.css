@@ -1,0 +1,766 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== EXACT ZED.DEV FONTS ===== */
+@font-face {
+  font-family: "writer";
+  src: url("/fonts/iAWriterQuattroS-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "writer";
+  src: url("/fonts/iAWriterQuattroS-Italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "writer";
+  src: url("/fonts/iAWriterQuattroS-Bold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "writer";
+  src: url("/fonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "writer Fallback";
+  src: local("Arial");
+  ascent-override: 85.4%;
+  descent-override: 22.91%;
+  line-gap-override: 0%;
+  size-adjust: 120.02%;
+}
+
+@font-face {
+  font-family: "zedMono";
+  src: url("/fonts/Lilex-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "zedMono Fallback";
+  src: local("Arial");
+  ascent-override: 75.97%;
+  descent-override: 22.89%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
+
+@font-face {
+  font-family: "plexSans";
+  src: url("/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans-Var.woff2") format("woff2-variations");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "plexSerif";
+  src: url("/fonts/IBMPlexSerif-Var.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "plexSerif";
+  src: url("/fonts/IBMPlexSerif-Var-Italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "plexSerif Fallback";
+  src: local("Arial");
+  ascent-override: 96.26%;
+  descent-override: 25.82%;
+  line-gap-override: 0%;
+  size-adjust: 106.49%;
+}
+
+/* ===== EXACT ZED.DEV THEME TOKENS ===== */
+@theme {
+  --font-writer: "writer", "writer Fallback";
+  --font-zed-mono: "zedMono", "zedMono Fallback";
+  --font-plex-sans: "plexSans", "IBM Plex Sans", sans-serif;
+  --font-plex-serif: "plexSerif", "plexSerif Fallback";
+  --font-code: "zedMono", "zedMono Fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cream: #7f7866;
+  --offgray: #727786;
+
+  --color-cream-50: #f5f4f3;
+  --color-cream-100: #d1cfc8;
+  --color-cream-200: #b9b5ab;
+  --color-cream-300: #aaa599;
+  --color-cream-700: #5c574a;
+  --color-cream-900: #38352d;
+
+  --color-offgray-50: #e3e4e7;
+  --color-offgray-100: #cecfd5;
+  --color-offgray-200: #c0c2c9;
+  --color-offgray-300: #abadb6;
+  --color-offgray-400: #888b98;
+  --color-offgray-500: #727786;
+  --color-offgray-600: #626673;
+  --color-offgray-700: #545762;
+  --color-offgray-800: #474a53;
+  --color-offgray-900: #35373e;
+  --color-offgray-950: #141518;
+  --color-offgray-975: #15171b;
+  --color-offgray-1000: #0d0d0f;
+
+  --color-accent-blue: #1348dc;
+  --color-delta-50: #fff2ef;
+  --color-delta-100: #ffe2dc;
+  --color-delta-200: #ffcbc0;
+  --color-delta-300: #ffa593;
+  --color-delta-400: #f5725b;
+  --color-delta-500: #d5442c;
+  --color-delta-600: #ba3822;
+  --color-delta-700: #9c311f;
+  --color-delta-800: #7d2c1e;
+  --color-delta-900: #62291f;
+}
+
+:root {
+  --motif-subtle-1: #ff5500a6;
+  --motif-subtle-2: #ffd50059;
+  --motif-accent-1: #1e69f6;
+  --motif-accent-2: #93ccdc;
+  --dithering-back: #0751cf80;
+  --dithering-front: #0751cf;
+
+  --node-vertical-offset: 3.5px;
+  --h0-weight: 320;
+  --h1-weight: 340;
+  --h2-weight: 360;
+  --h3-weight: 360;
+  --h4-weight: 360;
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  font-family: var(--font-writer);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  color: oklch(0.353399 0.0148707 272.987);
+  background-color: color-mix(in oklab, var(--color-cream-100) 20%, #faf9f8);
+}
+
+.dark body {
+  color: oklch(0.806496 0.0108207 272.987);
+  background-color: var(--color-offgray-950);
+}
+
+/* ===== EXACT ZED.DEV UTILITY & LAYOUT CLASSES ===== */
+.container-max-w {
+  max-width: 1080px;
+}
+@media (min-width: 768px) {
+  .container-max-w {
+    min-width: 680px;
+  }
+}
+@media (min-width: 1024px) {
+  .container-max-w {
+    min-width: 920px;
+  }
+}
+@media (min-width: 1280px) {
+  .container-max-w {
+    min-width: 1120px;
+  }
+}
+
+.nav-background {
+  background-color: color-mix(in oklab, var(--color-cream-50) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.dark .nav-background {
+  background-color: color-mix(in oklab, var(--color-offgray-950) 92%, transparent);
+}
+
+.default-border-color {
+  border-color: var(--color-offgray-50);
+}
+.dark .default-border-color {
+  border-color: color-mix(in oklab, var(--color-offgray-600) 18%, transparent);
+}
+
+.default-border-text-color {
+  color: var(--color-offgray-100);
+}
+.dark .default-border-text-color {
+  color: color-mix(in oklab, var(--color-offgray-600) 22%, transparent);
+}
+
+.default-border-before-color::before {
+  border-top: 1px solid var(--color-offgray-50);
+}
+.dark .default-border-before-color::before {
+  border-top: 1px solid color-mix(in oklab, var(--color-offgray-600) 18%, transparent);
+}
+
+.default-border-after-color::after {
+  border-bottom: 1px solid var(--color-offgray-50);
+}
+.dark .default-border-after-color::after {
+  border-bottom: 1px solid color-mix(in oklab, var(--color-offgray-600) 18%, transparent);
+}
+
+.outer-section-node-offset {
+  --node-horizontal-offset: 12.5px;
+}
+@media (min-width: 640px) {
+  .outer-section-node-offset {
+    --node-horizontal-offset: 19.5px;
+  }
+}
+@media (min-width: 768px) {
+  .outer-section-node-offset {
+    --node-horizontal-offset: 43.5px;
+  }
+}
+@media (min-width: 1024px) {
+  .outer-section-node-offset {
+    --node-horizontal-offset: 45.5px;
+  }
+}
+
+.high-contrast-text {
+  color: #000000;
+}
+.dark .high-contrast-text {
+  color: #ffffff;
+}
+
+.h0 {
+  font-size: clamp(2.6rem, 2rem + 2.5vw, 2.8rem);
+  font-weight: var(--h0-weight, 320);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.h1 {
+  font-size: clamp(1.5rem, 1.5rem + 1.75vw, 1.6rem);
+  font-weight: var(--h1-weight, 340);
+  line-height: 1.2;
+}
+.h1p5 {
+  font-size: clamp(1.5rem, 1.5rem + 1.65vw, 1.75rem);
+  font-weight: var(--h1-weight, 340);
+  line-height: 1.2;
+}
+.h2 {
+  font-size: clamp(1.4rem, 1.5rem + 1.55vw, 1.6rem);
+  font-weight: var(--h2-weight, 360);
+  line-height: 1.25;
+}
+.h3 {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.35rem);
+  font-weight: var(--h3-weight, 360);
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+}
+
+.fv-style:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent-blue);
+}
+
+/* ===== HERO ZED & DELTA APP PREVIEW CSS VARIABLES ===== */
+[data-app-theme="zed"] .theme-preview {
+  --background: #E7E8E5;
+  --surface-background: #F0F1EE;
+  --elevated_surface-background: #FCFCF9;
+  --panel-background: #ECEDEA;
+  --panel-focused_border: #7d82e8ff;
+  --border: #CED1CB;
+  --border-variant: #DFE1DC;
+  --border-focused: #7d82e8ff;
+  --border-selected: #cbcdf6ff;
+  --text: #242529ff;
+  --text-muted: #58585aff;
+  --text-placeholder: #7e8086ff;
+  --text-disabled: #7e8086ff;
+  --text-accent: #5c78e2ff;
+  --icon: #242529ff;
+  --icon-muted: #58585aff;
+  --icon-accent: #5c78e2ff;
+  --editor-foreground: #242529ff;
+  --editor-background: #F7F7F4;
+  --editor-gutter-background: #E7E8E5;
+  --editor-active_line-background: #ECEEE9;
+  --editor-highlighted_line-background: #ECEEE9;
+  --editor-subheader-background: #E7E8E5;
+  --editor-active_line_number: #44454b;
+  --editor-line_number: #b4b4bb;
+  --editor-hover_line_number: #61616b;
+  --editor-indent_guide: #DFE1DC;
+  --status_bar-background: #E7E8E5;
+  --title_bar-background: #E7E8E5;
+  --toolbar-background: #E7E8E5;
+  --element-background: #F0F1EE;
+  --element-hover: #E0E4DE;
+  --element-active: #D6DCD3;
+  --element-selected: #DDE0DB;
+  --ghost_element-background: #00000000;
+  --ghost_element-hover: #DFE2DD;
+  --ghost_element-selected: #ECEEE9;
+  --tab_bar-background: #E7E8E5;
+  --tab-inactive_background: #E7E8E5;
+  --tab-active_background: #F7F7F4;
+  --scrollbar-thumb-background: #383a414c;
+  --info: #5c78e2ff;
+  --info-background: #E3E8EC;
+  --success: #168C28;
+  --warning: #a48819ff;
+  --error: #D03A42;
+  --created: #669f59ff;
+  --modified: #a48819ff;
+  --deleted: #d36151ff;
+  --players-0-cursor: #5c78e2ff;
+  --players-0-selection: #5c78e23d;
+  --syntax-comment-color: #a2a3a7ff;
+  --syntax-comment-doc-color: #7c7e86ff;
+  --syntax-string-color: #649f57ff;
+  --syntax-string-escape-color: #7c7e86ff;
+  --syntax-string-regex-color: #ad6e26ff;
+  --syntax-string-special-color: #ad6e26ff;
+  --syntax-number-color: #ad6e25ff;
+  --syntax-boolean-color: #ad6e25ff;
+  --syntax-constant-color: #c18401ff;
+  --syntax-keyword-color: #a449abff;
+  --syntax-operator-color: #3882b7ff;
+  --syntax-preproc-color: #a449abff;
+  --syntax-function-color: #5b79e3ff;
+  --syntax-constructor-color: #5c78e2ff;
+  --syntax-attribute-color: #5c78e2ff;
+  --syntax-type-color: #3882b7ff;
+  --syntax-enum-color: #3882b7ff;
+  --syntax-namespace-color: #242529ff;
+  --syntax-variant-color: #5b79e3ff;
+  --syntax-variable-color: #242529ff;
+  --syntax-variable-parameter-color: #242529ff;
+  --syntax-variable-special-color: #ad6e25ff;
+  --syntax-property-color: #d3604fff;
+  --syntax-label-color: #5c78e2ff;
+  --syntax-punctuation-color: #242529ff;
+  --syntax-punctuation-bracket-color: #4d4f52ff;
+  --syntax-punctuation-delimiter-color: #4d4f52ff;
+  --syntax-punctuation-list_marker-color: #d3604fff;
+  --syntax-punctuation-markup-color: #d3604fff;
+  --syntax-punctuation-special-color: #b92b46ff;
+  --syntax-tag-color: #5c78e2ff;
+  --syntax-title-color: #d3604fff;
+  --syntax-emphasis-color: #5c78e2ff;
+  --syntax-emphasis-strong-color: #ad6e25ff;
+  --syntax-link_text-color: #5b79e3ff;
+  --syntax-link_uri-color: #3882b7ff;
+  --syntax-selector-color: #669f59ff;
+  --syntax-primary-color: #242529ff;
+  --syntax-predictive-color: #9b9ec6ff;
+  --syntax-hint-color: #7274a7ff;
+}
+
+.dark [data-app-theme="zed"] .theme-preview,
+.dark .theme-preview[data-theme-dark="true"] {
+  --background: #171A1E;
+  --surface-background: #202328;
+  --elevated_surface-background: #1A1D21;
+  --panel-background: #191C20;
+  --panel-focused_border: #47679eff;
+  --border: #30343A;
+  --border-variant: #25292E;
+  --border-focused: #47679eff;
+  --border-selected: #293b5bff;
+  --text: #DEE0E2;
+  --text-muted: #ADB1B7;
+  --text-placeholder: #878D96;
+  --text-disabled: #878D96;
+  --text-accent: #74ade8ff;
+  --icon: #D5D8DB;
+  --icon-muted: #818791;
+  --icon-accent: #74ade8ff;
+  --editor-foreground: #acb2beff;
+  --editor-background: #131519;
+  --editor-gutter-background: #171A1E;
+  --editor-active_line-background: #1A1D21;
+  --editor-highlighted_line-background: #2E3339;
+  --editor-subheader-background: #171A1E;
+  --editor-active_line_number: #d0d4da;
+  --editor-line_number: #4e5a5f;
+  --editor-hover_line_number: #acb0b4;
+  --editor-diff_hunk-added_background: #1F2E25;
+  --editor-diff_hunk-deleted_background: #381E23;
+  --status_bar-background: #171A1E;
+  --title_bar-background: #171A1E;
+  --toolbar-background: #171A1E;
+  --element-background: #202328;
+  --element-hover: #262A2F;
+  --element-active: #2E3339;
+  --element-selected: #272C32;
+  --ghost_element-background: #00000000;
+  --ghost_element-hover: #262A2F;
+  --ghost_element-active: #2E3339;
+  --ghost_element-selected: #2E3339;
+  --tab_bar-background: #171A1E;
+  --tab-inactive_background: #171A1E;
+  --tab-active_background: #131519;
+  --scrollbar-thumb-background: #c8ccd44c;
+  --hint: #788ca6ff;
+  --info: #74ade8ff;
+  --info-background: #74ade81a;
+  --info-border: #293b5bff;
+  --success: #7BD979;
+  --success-background: #74E0721A;
+  --warning: #dec184ff;
+  --warning-background: #dec1841a;
+  --error: #FF928A;
+  --error-background: #FF928A1F;
+  --created: #a1c181ff;
+  --modified: #dec184ff;
+  --deleted: #d07277ff;
+  --players-0-cursor: #74ade8ff;
+  --players-0-selection: #74ade83d;
+  --syntax-comment-color: #5d636fff;
+  --syntax-comment-doc-color: #878e98ff;
+  --syntax-string-color: #a1c181ff;
+  --syntax-string-escape-color: #878e98ff;
+  --syntax-string-regex-color: #bf956aff;
+  --syntax-string-special-color: #bf956aff;
+  --syntax-number-color: #bf956aff;
+  --syntax-boolean-color: #bf956aff;
+  --syntax-constant-color: #dfc184ff;
+  --syntax-keyword-color: #b477cfff;
+  --syntax-operator-color: #6eb4bfff;
+  --syntax-preproc-color: #b477cfff;
+  --syntax-function-color: #73ade9ff;
+  --syntax-constructor-color: #73ade9ff;
+  --syntax-attribute-color: #74ade8ff;
+  --syntax-type-color: #6eb4bfff;
+  --syntax-enum-color: #6eb4bfff;
+  --syntax-namespace-color: #dce0e5ff;
+  --syntax-variant-color: #73ade9ff;
+  --syntax-variable-color: #acb2beff;
+  --syntax-variable-parameter-color: #acb2beff;
+  --syntax-variable-special-color: #bf956aff;
+  --syntax-property-color: #d07277ff;
+  --syntax-label-color: #74ade8ff;
+  --syntax-punctuation-color: #acb2beff;
+  --syntax-punctuation-bracket-color: #b2b9c6ff;
+  --syntax-punctuation-delimiter-color: #b2b9c6ff;
+  --syntax-punctuation-list_marker-color: #d07277ff;
+  --syntax-punctuation-markup-color: #d07277ff;
+  --syntax-punctuation-special-color: #b1574bff;
+  --syntax-tag-color: #74ade8ff;
+  --syntax-title-color: #d07277ff;
+  --syntax-emphasis-color: #74ade8ff;
+  --syntax-emphasis-strong-color: #bf956aff;
+  --syntax-link_text-color: #73ade9ff;
+  --syntax-link_uri-color: #6eb4bfff;
+  --syntax-selector-color: #dfc184ff;
+  --syntax-primary-color: #acb2beff;
+  --syntax-predictive-color: #5a6a87ff;
+  --syntax-hint-color: #788ca6ff;
+}
+
+/* ===== KEYFRAMES & ANIMATIONS (EXACT ZED.DEV) ===== */
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes hero-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dialogOverlayShow {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogContentShow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: rotateX(-10deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 160ms ease-out both;
+}
+
+.animate-dialog-show {
+  animation: dialogContentShow 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cmdShow {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-cmd-show {
+  animation: cmdShow 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerViewIn {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.animate-drawer-view {
+  animation: drawerViewIn 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes scaleOut {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(-10deg) scale(0.95);
+  }
+}
+
+@keyframes fadeToTransparent {
+  0% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes accordion-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-hero-drop {
+  animation: hero-drop 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise {
+  animation: hero-rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 48s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-accordion-in {
+  animation: accordion-fade-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Extensions grid bottom fade mask (exact zed.dev: crisp 4 cards on mobile, smooth fade over bottom 2 rows on desktop) */
+.extensions-grid-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 74%,
+    rgba(0, 0, 0, 0.55) 84%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 97%
+  );
+}
+@media (max-width: 639px) {
+  .extensions-grid-mask {
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 64%,
+      rgba(0, 0, 0, 0.35) 80%,
+      rgba(0, 0, 0, 0.08) 91%,
+      transparent 98%
+    );
+  }
+}
+
+/* Architectural dashed vertical rails (exact zed.dev) */
+.zed-dashed-rail {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0px,
+    currentColor 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* Noise overlay */
+.zed-noise-overlay {
+  background-image: url("/media/noise.webp");
+  background-size: 180px;
+  background-repeat: repeat;
+}
+
+/* Subtle pulsing ring in Delta sidebar */
+@keyframes delta-ping {
+  75%, 100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+.animate-delta-ping {
+  animation: delta-ping 1.75s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Smooth button press micro-interaction */
+.zed-btn {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 90ms ease, color 150ms ease;
+}
+.zed-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+/* <a class="zed-btn"> must behave exactly like <button class="zed-btn"> */
+a.zed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Scrollbar hide utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
