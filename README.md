@@ -8,7 +8,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/YrustPd/zed-clone?style=flat-square&logo=github&color=1348dc)](https://github.com/YrustPd/zed-clone/stargazers)
 [![Forks](https://img.shields.io/github/forks/YrustPd/zed-clone?style=flat-square&logo=github&color=1348dc)](https://github.com/YrustPd/zed-clone/network/members)
-[![License](https://img.shields.io/badge/license-Unlicense-1348dc?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1348dc?style=flat-square)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 [![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -94,7 +94,7 @@ Change the name, title, description and social/repository links in one place and
 
 ## License
 
-This is an unofficial, educational recreation released under the [Unlicense](LICENSE) (public domain). Zed, the Zed logo and all related marks are the property of [Zed Industries](https://zed.dev). The original site design and content are copyrighted by their respective owners — this project is not affiliated with or endorsed by Zed Industries, and should not be used commercially without permission.
+Released under the [MIT License](LICENSE). Zed, the Zed logo and all related marks are the property of [Zed Industries](https://zed.dev). The original site design and content, and the bundled fonts, are copyrighted by their respective owners — this project is not affiliated with or endorsed by Zed Industries, and should not be used commercially without permission.
 
 ---
 
